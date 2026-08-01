@@ -1,11 +1,7 @@
-"use client";
-
 import ExperienceCard from "@/components/ExperienceCard";
-import { useLanguage } from "@/lib/languageContext";
+import { t } from "@/lib/copy";
 
 export default function ExperienceSection() {
-  const { t } = useLanguage();
-
   const experiences = [
     {
       role: t("exp_sac_role"),
@@ -28,6 +24,7 @@ export default function ExperienceSection() {
   return (
     <section
       id="experience"
+      className="w-full"
       style={{
         minHeight: "100vh",
         display: "flex",
@@ -37,8 +34,12 @@ export default function ExperienceSection() {
         paddingBottom: "4rem",
         paddingLeft: "1rem",
         paddingRight: "1rem",
+        backgroundColor: "#ffffff",
+        backgroundImage: 'url("/bg-image/4.jpg")',
+        backgroundSize: "min(100%, 640px) auto",
+        backgroundPosition: "right top",
+        backgroundRepeat: "no-repeat",
       }}
-      className="w-full"
     >
       <div
         style={{
@@ -53,37 +54,12 @@ export default function ExperienceSection() {
           paddingRight: "1rem",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            gap: "0.5rem",
-          }}
-        >
-          <div style={{ textAlign: "center", width: "100%" }}>
-            <h2
-              style={{
-                fontSize: "2.25rem",
-                fontWeight: 600,
-                color: "var(--foreground)",
-                marginBottom: "0.5rem",
-              }}
-              className="md:text-4xl"
-            >
-              {t("experience_title")}
-            </h2>
-            <p
-              style={{
-                fontSize: "1rem",
-                color: "var(--muted-foreground)",
-                margin: 0,
-              }}
-            >
-              {t("experience_subtitle")}
-            </p>
-          </div>
-        </div>
+        <header className="chapter-header">
+          <span className="chapter-header-kicker">Prologue</span>
+          <h2 className="chapter-header-title">Experience</h2>
+          <div className="chapter-header-rule" />
+          <p className="chapter-header-sub">{t("experience_subtitle")}</p>
+        </header>
 
         <div
           style={{
@@ -93,7 +69,11 @@ export default function ExperienceSection() {
           }}
         >
           {experiences.map((experience, index) => (
-            <ExperienceCard key={index} experience={experience} />
+            <ExperienceCard
+              key={index}
+              experience={experience}
+              chapter={index + 1}
+            />
           ))}
         </div>
       </div>

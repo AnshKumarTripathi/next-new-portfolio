@@ -1,15 +1,12 @@
-"use client";
-
 import Link from "next/link";
 import BlogCard from "@/components/BlogCard";
-import { useLanguage } from "@/lib/languageContext";
+import { t } from "@/lib/copy";
 
 export default function BlogSectionClient({ featuredBlogs }) {
-  const { t } = useLanguage();
-
   return (
     <section
       id="blog"
+      className="w-full blog-section"
       style={{
         minHeight: "100vh",
         display: "flex",
@@ -19,8 +16,10 @@ export default function BlogSectionClient({ featuredBlogs }) {
         paddingBottom: "4rem",
         paddingLeft: "1rem",
         paddingRight: "1rem",
+        backgroundColor: "#ffffff",
+        position: "relative",
+        overflow: "hidden",
       }}
-      className="w-full"
     >
       <div
         style={{
@@ -35,68 +34,24 @@ export default function BlogSectionClient({ featuredBlogs }) {
           paddingRight: "1rem",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            gap: "0.5rem",
-          }}
-        >
-          <div style={{ textAlign: "center", width: "100%" }}>
-            <h2
-              style={{
-                fontSize: "2.25rem",
-                fontWeight: 600,
-                color: "var(--foreground)",
-                marginBottom: "0.5rem",
-              }}
-              className="md:text-4xl"
+        <header className="chapter-header">
+          <span className="chapter-header-kicker">Chapter 2</span>
+          <h2 className="chapter-header-title">Blog</h2>
+          <div className="chapter-header-rule" />
+          <p className="chapter-header-sub">
+            {t("blog_subtitle")}
+            {" · "}
+            <Link
+              href="https://blog.anshkumartripathi.space/"
+              target="_blank"
+              rel="noreferrer"
+              className="ink-stamp"
+              style={{ verticalAlign: "middle", marginLeft: "0.35rem" }}
             >
-              {t("blog_title")}
-            </h2>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: "0.5rem",
-              }}
-            >
-              <p
-                style={{
-                  fontSize: "1rem",
-                  color: "var(--muted-foreground)",
-                  margin: 0,
-                }}
-              >
-                {t("blog_subtitle")}
-              </p>
-              <span
-                style={{
-                  color: "var(--muted-foreground)",
-                }}
-              >
-                •
-              </span>
-              <Link
-                href="https://blog.anshkumartripathi.space/"
-                target="_blank"
-                rel="noreferrer"
-                className="text-base font-medium text-accent no-underline transition-colors hover:text-accent/80"
-                style={{
-                  fontSize: "1rem",
-                  color: "var(--accent)",
-                  textDecoration: "none",
-                  fontWeight: 500,
-                  transition: "color 0.2s",
-                }}
-              >
-                {t("view_all")}
-              </Link>
-            </div>
-          </div>
-        </div>
+              {t("view_all")}
+            </Link>
+          </p>
+        </header>
 
         <div
           style={{
@@ -106,11 +61,10 @@ export default function BlogSectionClient({ featuredBlogs }) {
           }}
         >
           {featuredBlogs.map((blog, index) => (
-            <BlogCard key={index} blog={blog} />
+            <BlogCard key={index} blog={blog} chapter={index + 1} />
           ))}
         </div>
       </div>
     </section>
   );
 }
-

@@ -37,9 +37,8 @@ export default function SkillsToggle() {
       className="hidden lg:block"
     >
       <div
+        className="ink-card-sm"
         style={{
-          backgroundColor: "var(--card)",
-          border: "1px solid var(--border)",
           padding: "1rem",
           minWidth: "200px",
         }}

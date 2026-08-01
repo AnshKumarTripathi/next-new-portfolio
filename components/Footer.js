@@ -1,25 +1,21 @@
 "use client";
 
-import { memo, useCallback } from "react";
+import { memo } from "react";
 import Link from "next/link";
-import { Github, Linkedin, Mail } from "lucide-react";
 import { motion } from "framer-motion";
 
 const contactLinks = [
   {
     label: "GitHub",
     href: "https://github.com/AnshKumarTripathi",
-    icon: Github,
   },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/ansh-kumar-tripathi-64841a2b5/",
-    icon: Linkedin,
   },
   {
     label: "Email",
     href: "mailto:anshtrips07@gmail.com",
-    icon: Mail,
   },
 ];
 
@@ -37,55 +33,25 @@ function Footer() {
         marginRight: "auto",
         marginTop: "4rem",
         marginBottom: "2rem",
+        paddingLeft: "1rem",
+        paddingRight: "1rem",
       }}
     >
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: "1.5rem",
-          borderRadius: 0,
-          backgroundColor: "var(--card)",
-          border: "1px solid var(--border)",
-          boxShadow: "0 4px 6px rgba(0, 0, 0, 0.3)",
-          paddingLeft: "1.5rem",
-          paddingRight: "1.5rem",
-          paddingTop: "1.5rem",
-          paddingBottom: "1.5rem",
-          fontFamily: "monospace",
-        }}
-        className="md:flex-row md:px-8"
-      >
-        <div style={{ textAlign: "center" }} className="md:text-left">
-          <p
-            style={{
-              fontSize: "0.875rem",
-              fontWeight: 500,
-              color: "var(--foreground)",
-            }}
-          >
-            Ansh Kumar Tripathi
-          </p>
-          <p
-            style={{
-              fontSize: "0.75rem",
-              color: "var(--muted-foreground)",
-              marginTop: "0.25rem",
-            }}
-          >
-            Software Engineering Student
-          </p>
-          <p
-            style={{
-              fontSize: "0.75rem",
-              color: "var(--muted-foreground)",
-              marginTop: "0.5rem",
-            }}
-          >
-            Linux • AI • Web
-          </p>
+      <article className="project-chapter">
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "1rem",
+            padding: "0.7rem 1rem",
+            borderBottom: "3px solid var(--border)",
+          }}
+        >
+          <span className="manga-panel-label">END</span>
+          <span className="page-mark" style={{ opacity: 0.7 }}>
+            CONTACT
+          </span>
         </div>
 
         <div
@@ -94,243 +60,159 @@ function Footer() {
             flexDirection: "column",
             alignItems: "center",
             gap: "1.5rem",
+            padding: "1.5rem",
+            textAlign: "center",
           }}
-          className="md:flex-row md:items-center md:gap-6"
         >
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              gap: "1rem",
-            }}
-            className="md:flex-row md:items-center md:gap-6"
-          >
-            <Link
-              href="https://old.anshkumartripathi.space/#contact"
-              target="_blank"
-              rel="noreferrer"
+          <div>
+            <p
+              className="font-display"
+              style={{ fontSize: "clamp(1.3rem, 3vw, 1.8rem)", margin: 0 }}
+            >
+              Ansh Kumar Tripathi
+            </p>
+            <p
               style={{
-                fontSize: "0.875rem",
-                fontWeight: 500,
-                color: "var(--terminal-blue)",
-                textDecoration: "none",
-                transition: "color 0.2s",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.color = "var(--accent)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.color = "var(--terminal-blue)";
+                fontSize: "0.75rem",
+                color: "var(--muted-foreground)",
+                marginTop: "0.4rem",
+                fontWeight: 700,
+                textTransform: "uppercase",
+                letterSpacing: "0.06em",
               }}
             >
-              Contact
-            </Link>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "1rem",
-              }}
-              className="md:gap-6"
-            >
-              {contactLinks.map(({ label, href, icon: Icon }) => (
-                <Link
-                  key={label}
-                  href={href}
-                  target={href.startsWith("mailto:") ? undefined : "_blank"}
-                  rel={href.startsWith("mailto:") ? undefined : "noreferrer"}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "0.5rem",
-                    fontSize: "0.875rem",
-                    fontWeight: 500,
-                    color: "var(--terminal-blue)",
-                    transition: "color 0.2s",
-                    textDecoration: "none",
-                  }}
-                  aria-label={label}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.color = "var(--accent)";
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.color = "var(--terminal-blue)";
-                  }}
-                >
-                  <Icon style={{ width: "1.25rem", height: "1.25rem" }} />
-                  <span style={{ display: "none" }} className="sm:inline">
-                    {label}
-                  </span>
-                </Link>
-              ))}
-            </div>
+              Software Engineer · Linux · AI · Web
+            </p>
           </div>
 
           <div
             style={{
               display: "flex",
               flexWrap: "wrap",
-              alignItems: "center",
               justifyContent: "center",
-              gap: "0.75rem",
-              fontSize: "0.875rem",
-              color: "var(--muted-foreground)",
+              gap: "0.55rem",
             }}
-            className="md:gap-4"
           >
-            <span>Check out</span>
+            <Link
+              href="https://old.anshkumartripathi.space/#contact"
+              target="_blank"
+              rel="noreferrer"
+              className="ink-stamp"
+            >
+              Contact
+            </Link>
+            {contactLinks.map(({ label, href }) => (
+              <Link
+                key={label}
+                href={href}
+                target={href.startsWith("mailto:") ? undefined : "_blank"}
+                rel={href.startsWith("mailto:") ? undefined : "noreferrer"}
+                className="ink-stamp"
+              >
+                {label}
+              </Link>
+            ))}
             <Link
               href="https://certificates.anshkumartripathi.space"
               target="_blank"
               rel="noreferrer"
-              style={{
-                color: "var(--accent)",
-                textDecoration: "none",
-                fontWeight: 500,
-                transition: "color 0.2s",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.color = "rgba(91, 155, 213, 0.8)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.color = "var(--accent)";
-              }}
+              className="ink-stamp"
             >
-              all certificates
+              Certificates
             </Link>
-            <span>•</span>
+          </div>
+
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              justifyContent: "center",
+              gap: "0.5rem",
+              fontSize: "0.75rem",
+              fontWeight: 700,
+              textTransform: "uppercase",
+              letterSpacing: "0.05em",
+              color: "var(--muted-foreground)",
+            }}
+          >
             <span className="relative group inline-block cursor-default">
-              <span
-                style={{
-                  color: "var(--accent)",
-                  fontWeight: 500,
-                  cursor: "not-allowed",
-                }}
-              >
-                AI
+              <span style={{ borderBottom: "2px dashed var(--border)" }}>
+                AI portfolio
               </span>
               <span
-                className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 text-xs text-foreground bg-card border border-border/70 rounded shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-10"
+                className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-10"
                 style={{
-                  backgroundColor: "var(--card)",
-                  borderColor: "var(--border)",
-                  paddingLeft: "0.5rem",
-                  paddingRight: "0.5rem",
-                  paddingTop: "0.25rem",
-                  paddingBottom: "0.25rem",
+                  backgroundColor: "var(--background)",
+                  border: "2px solid var(--border)",
+                  boxShadow: "2px 2px 0 #000",
+                  color: "var(--foreground)",
+                  padding: "0.25rem 0.5rem",
+                  textTransform: "none",
+                  letterSpacing: 0,
                 }}
               >
                 coming soon
               </span>
             </span>
-            <span>portfolio</span>
-            <span>•</span>
-            {/* <Link
-              href="https://game.anshkumartripathi.space"
-              target="_blank"
-              rel="noreferrer"
-              style={{
-                color: "var(--accent)",
-                textDecoration: "none",
-                fontWeight: 500,
-                transition: "color 0.2s",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.color = "rgba(91, 155, 213, 0.8)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.color = "var(--accent)";
-              }}
-            >
-              Game
-            </Link> */}
+            <span>·</span>
             <span className="relative group inline-block cursor-default">
-              <span
-                style={{
-                  color: "var(--accent)",
-                  fontWeight: 500,
-                  cursor: "not-allowed",
-                }}
-              >
-                Game
+              <span style={{ borderBottom: "2px dashed var(--border)" }}>
+                Game portfolio
               </span>
               <span
-                className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 text-xs text-foreground bg-card border border-border/70 rounded shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-10"
+                className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-10"
                 style={{
-                  backgroundColor: "var(--card)",
-                  borderColor: "var(--border)",
-                  paddingLeft: "0.5rem",
-                  paddingRight: "0.5rem",
-                  paddingTop: "0.25rem",
-                  paddingBottom: "0.25rem",
+                  backgroundColor: "var(--background)",
+                  border: "2px solid var(--border)",
+                  boxShadow: "2px 2px 0 #000",
+                  color: "var(--foreground)",
+                  padding: "0.25rem 0.5rem",
+                  textTransform: "none",
+                  letterSpacing: 0,
                 }}
               >
                 coming soon
               </span>
             </span>
-            <span>portfolio</span>
-            <span>•</span>
-            {/* <Link
-              href="https://cyber.anshkumartripathi.space"
-              target="_blank"
-              rel="noreferrer"
-              style={{
-                color: "var(--accent)",
-                textDecoration: "none",
-                fontWeight: 500,
-                transition: "color 0.2s",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.color = "rgba(91, 155, 213, 0.8)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.color = "var(--accent)";
-              }}
-            >
-              Cyber
-            </Link> */}
+            <span>·</span>
             <span className="relative group inline-block cursor-default">
-              <span
-                style={{
-                  color: "var(--accent)",
-                  fontWeight: 500,
-                  cursor: "not-allowed",
-                }}
-              >
-                Cyber
+              <span style={{ borderBottom: "2px dashed var(--border)" }}>
+                Cyber portfolio
               </span>
               <span
-                className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 text-xs text-foreground bg-card border border-border/70 rounded shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-10"
+                className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-10"
                 style={{
-                  backgroundColor: "var(--card)",
-                  borderColor: "var(--border)",
-                  paddingLeft: "0.5rem",
-                  paddingRight: "0.5rem",
-                  paddingTop: "0.25rem",
-                  paddingBottom: "0.25rem",
+                  backgroundColor: "var(--background)",
+                  border: "2px solid var(--border)",
+                  boxShadow: "2px 2px 0 #000",
+                  color: "var(--foreground)",
+                  padding: "0.25rem 0.5rem",
+                  textTransform: "none",
+                  letterSpacing: 0,
                 }}
               >
                 coming soon
               </span>
             </span>
-            <span>portfolio</span>
           </div>
         </div>
 
-        {/* All Rights Reserved */}
         <div
           style={{
             textAlign: "center",
-            fontSize: "0.75rem",
+            fontSize: "0.7rem",
+            fontWeight: 700,
             color: "var(--muted-foreground)",
-            width: "100%",
-            marginTop: "0.5rem",
+            borderTop: "3px solid var(--border)",
+            padding: "0.75rem 1rem",
+            background: "var(--muted)",
+            textTransform: "uppercase",
+            letterSpacing: "0.08em",
           }}
         >
-          © 2025 Ansh Kumar Tripathi
+          © 2026 Ansh Kumar Tripathi · To Be Continued…
         </div>
-      </div>
+      </article>
     </motion.footer>
   );
 }

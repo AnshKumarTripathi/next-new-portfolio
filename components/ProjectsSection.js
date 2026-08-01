@@ -1,45 +1,12 @@
-"use client";
-
 import Link from "next/link";
 import ProjectCard from "@/components/ProjectCard";
-import { useLanguage } from "@/lib/languageContext";
+import { t } from "@/lib/copy";
 
-export default function ProjectsSection() {
-  const { t } = useLanguage();
-
-  // Project data with translation keys
-  const featuredProjects = [
-    {
-      name: t("project_docsuite_name"),
-      description: t("project_docsuite_desc"),
-      technologies:
-        "Next.js, React, Tailwind CSS, DaisyUI, NextAuth, MongoDB, Google Gemini, PDF Processing",
-      demo: "https://productivty-tool.vercel.app/",
-      imageUrl: "/Images/docusuite.png",
-    },
-    {
-      name: t("project_docusplit_name"),
-      description: t("project_docusplit_desc"),
-      technologies: "Python, Streamlit, PDF Processing, File Automation",
-      demo: "https://doc2pdfsplitter.streamlit.app/",
-      youtube: "https://youtu.be/lKcZ3MCwqUc",
-      imageUrl: "/Images/docu-split.png",
-    },
-    {
-      name: t("project_intel_name"),
-      description: t("project_intel_desc"),
-      technologies:
-        "3D Modelling, AI/ML, Pathfinding, Training ML Models, PPE Detection, Computer Vision, Unity, Python",
-      github:
-        "https://github.com/AnshKumarTripathi/Unity-internship-intel-project",
-      youtube: "https://youtu.be/1Ib96i8-1AY",
-      imageUrl: "/Images/intel-global-impact.png",
-    },
-  ];
-
+export default function ProjectsSection({ projects }) {
   return (
     <section
       id="projects"
+      className="w-full"
       style={{
         minHeight: "100vh",
         display: "flex",
@@ -49,8 +16,12 @@ export default function ProjectsSection() {
         paddingBottom: "4rem",
         paddingLeft: "1rem",
         paddingRight: "1rem",
+        backgroundColor: "#ffffff",
+        backgroundImage: 'url("/bg-image/6.jpg")',
+        backgroundSize: "min(100%, 480px) auto",
+        backgroundPosition: "right center",
+        backgroundRepeat: "no-repeat",
       }}
-      className="w-full"
     >
       <div
         style={{
@@ -60,86 +31,46 @@ export default function ProjectsSection() {
           marginRight: "auto",
           display: "flex",
           flexDirection: "column",
-          gap: "3rem",
+          gap: "2.5rem",
           paddingLeft: "1rem",
           paddingRight: "1rem",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            gap: "0.5rem",
-          }}
-        >
-          <div style={{ textAlign: "center", width: "100%" }}>
-            <h2
+        <header className="chapter-header">
+          <span className="chapter-header-kicker">Chapter 1</span>
+          <h2 className="chapter-header-title">Projects</h2>
+          <div className="chapter-header-rule" />
+          <p className="chapter-header-sub">
+            {t("projects_subtitle")}
+            {" · "}
+            <Link
+              href="https://project.anshkumartripathi.space"
+              target="_blank"
+              rel="noreferrer"
+              className="ink-stamp"
               style={{
-                fontSize: "2.25rem",
-                fontWeight: 600,
-                color: "var(--foreground)",
-                marginBottom: "0.5rem",
-              }}
-              className="md:text-4xl"
-            >
-              {t("projects_title")}
-            </h2>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: "0.5rem",
+                verticalAlign: "middle",
+                marginLeft: "0.35rem",
               }}
             >
-              <p
-                style={{
-                  fontSize: "1rem",
-                  color: "var(--muted-foreground)",
-                  margin: 0,
-                }}
-              >
-                {t("projects_subtitle")}
-              </p>
-              <span
-                style={{
-                  color: "var(--muted-foreground)",
-                }}
-              >
-                •
-              </span>
-              <Link
-                href="https://project.anshkumartripathi.space"
-                target="_blank"
-                rel="noreferrer"
-                className="text-base font-medium text-accent no-underline transition-colors hover:text-accent/80"
-                style={{
-                  fontSize: "1rem",
-                  color: "var(--accent)",
-                  textDecoration: "none",
-                  fontWeight: 500,
-                  transition: "color 0.2s",
-                }}
-              >
-                {t("view_all")}
-              </Link>
-            </div>
-          </div>
-        </div>
+              {t("view_all")}
+            </Link>
+          </p>
+        </header>
 
         <div
           style={{
             display: "flex",
             flexDirection: "column",
-            gap: "1.5rem",
+            gap: "1.75rem",
           }}
         >
-          {featuredProjects.map((project, index) => (
+          {projects.map((project, index) => (
             <ProjectCard
-              key={index}
+              key={project.name + index}
               project={project}
               imageUrl={project.imageUrl}
+              chapter={index + 1}
             />
           ))}
         </div>
@@ -147,4 +78,3 @@ export default function ProjectsSection() {
     </section>
   );
 }
-

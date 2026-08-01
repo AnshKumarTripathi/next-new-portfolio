@@ -2,10 +2,8 @@
 
 import { memo, useMemo } from "react";
 import Link from "next/link";
-import { Calendar, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 
-// Format date from ISO string to "30 Nov 2025" format
 function formatBlogDate(dateString) {
   if (!dateString || dateString === "Coming Soon") {
     return dateString;
@@ -13,9 +11,7 @@ function formatBlogDate(dateString) {
 
   try {
     const date = new Date(dateString);
-    if (isNaN(date.getTime())) {
-      return dateString; // Return original if invalid date
-    }
+    if (isNaN(date.getTime())) return dateString;
 
     const day = date.getDate();
     const monthNames = [
@@ -36,135 +32,107 @@ function formatBlogDate(dateString) {
     const year = date.getFullYear();
 
     return `${day} ${month} ${year}`;
-  } catch (error) {
-    return dateString; // Return original on error
+  } catch {
+    return dateString;
   }
 }
 
-function BlogCard({ blog }) {
+function BlogCard({ blog, chapter = 1 }) {
   const { title, excerpt, date, link } = blog;
   const formattedDate = useMemo(() => formatBlogDate(date), [date]);
+  const chapterLabel = `ENTRY.${String(chapter).padStart(2, "0")}`;
 
   return (
-    <motion.div
+    <motion.article
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5 }}
-      style={{
-        display: "flex",
-        flexDirection: "row",
-        borderRadius: 0,
-        backgroundColor: "var(--card)",
-        border: "1px solid var(--border)",
-        boxShadow: "0 4px 6px rgba(0, 0, 0, 0.3)",
-        transition: "all 0.3s",
-        minHeight: "150px",
-        fontFamily: "monospace",
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.boxShadow = "0 6px 8px rgba(0, 0, 0, 0.4)";
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.boxShadow = "0 4px 6px rgba(0, 0, 0, 0.3)";
-      }}
+      className="project-chapter"
     >
-      {/* Accent Bar */}
-      <div
-        style={{
-          width: "4px",
-          minWidth: "4px",
-          backgroundColor: "var(--accent)",
-        }}
-      />
-
-      {/* Content Section */}
       <div
         style={{
           display: "flex",
-          flexDirection: "column",
-          flex: 1,
-          padding: "1.5rem",
+          alignItems: "center",
+          justifyContent: "space-between",
           gap: "1rem",
+          padding: "0.7rem 1rem",
+          borderBottom: "3px solid var(--border)",
         }}
       >
-        <div
+        <span className="manga-panel-label">{chapterLabel}</span>
+        <span className="page-mark" style={{ opacity: 0.7 }}>
+          NOTE
+        </span>
+      </div>
+
+      <div
+        style={{
+          padding: "1.25rem",
+          display: "flex",
+          flexDirection: "column",
+          gap: "0.9rem",
+        }}
+      >
+        {formattedDate && (
+          <span
+            style={{
+              alignSelf: "flex-start",
+              fontSize: "0.65rem",
+              fontWeight: 700,
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              border: "2px solid var(--border)",
+              padding: "0.2rem 0.45rem",
+              background: "var(--muted)",
+            }}
+          >
+            {formattedDate}
+          </span>
+        )}
+
+        <h3
+          className="font-display"
           style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: "0.75rem",
-            flex: 1,
+            fontSize: "clamp(1.2rem, 2.8vw, 1.55rem)",
+            color: "var(--foreground)",
+            margin: 0,
+            lineHeight: 1.15,
+            transform: "rotate(-0.5deg)",
+            transformOrigin: "left center",
           }}
         >
-          <h3
-            style={{
-              fontSize: "1.25rem",
-              fontWeight: 600,
-              color: "var(--foreground)",
-              margin: 0,
-              padding: 0,
-            }}
-          >
-            {title}
-          </h3>
-          <p
-            style={{
-              fontSize: "0.875rem",
-              color: "var(--muted-foreground)",
-              lineHeight: "1.6",
-              flex: 1,
-              margin: 0,
-              padding: 0,
-            }}
-          >
-            {excerpt}
-          </p>
-          {formattedDate && (
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "0.5rem",
-                marginTop: "0.5rem",
-                fontSize: "0.75rem",
-                color: "var(--muted-foreground)",
-              }}
-            >
-              <Calendar style={{ width: "0.75rem", height: "0.75rem" }} />
-              <span>{formattedDate}</span>
-            </div>
-          )}
-        </div>
+          {title}
+        </h3>
+
+        <div
+          style={{
+            width: "3rem",
+            height: "3px",
+            background: "var(--foreground)",
+          }}
+        />
+
+        <p
+          style={{
+            fontSize: "0.9rem",
+            color: "var(--muted-foreground)",
+            lineHeight: 1.6,
+            margin: 0,
+          }}
+        >
+          {excerpt}
+        </p>
 
         {link && (
-          <Link
-            href={link}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "0.5rem",
-              fontSize: "0.875rem",
-              fontWeight: 500,
-              color: "var(--terminal-blue)",
-              textDecoration: "none",
-              paddingTop: "1rem",
-              marginTop: "0.5rem",
-              borderTop: "1px solid var(--border)",
-              transition: "color 0.2s",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.color = "var(--accent)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.color = "var(--terminal-blue)";
-            }}
-          >
-            <span>Read More</span>
-            <ArrowRight style={{ width: "1rem", height: "1rem" }} />
-          </Link>
+          <div style={{ marginTop: "0.25rem" }}>
+            <Link href={link} className="ink-stamp">
+              Read More →
+            </Link>
+          </div>
         )}
       </div>
-    </motion.div>
+    </motion.article>
   );
 }
 

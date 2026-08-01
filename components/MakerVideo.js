@@ -1,16 +1,13 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import TerminalWindow from "./TerminalWindow";
-import { useLanguage } from "@/lib/languageContext";
+import { t } from "@/lib/copy";
 
 export default function MakerVideo() {
-  const { t } = useLanguage();
   const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
   const videoContainerRef = useRef(null);
 
   useEffect(() => {
-    // Use Intersection Observer to load video when it's about to be visible
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -20,18 +17,14 @@ export default function MakerVideo() {
           }
         });
       },
-      {
-        rootMargin: "100px", // Start loading 100px before it's visible
-      }
+      { rootMargin: "100px" }
     );
 
     if (videoContainerRef.current) {
       observer.observe(videoContainerRef.current);
     }
 
-    return () => {
-      observer.disconnect();
-    };
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -43,175 +36,177 @@ export default function MakerVideo() {
         marginRight: "auto",
         display: "flex",
         flexDirection: "column",
-        gap: "3rem",
+        gap: "2.5rem",
         paddingLeft: "1rem",
         paddingRight: "1rem",
       }}
     >
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          gap: "0.5rem",
-        }}
-      >
-        <div style={{ textAlign: "center", width: "100%" }}>
-          <h2
-            style={{
-              fontSize: "2.25rem",
-              fontWeight: 600,
-              color: "var(--foreground)",
-              marginBottom: "0.5rem",
-            }}
-          >
-            {t("maker_video_title")}
-          </h2>
-          <p
-            style={{
-              fontSize: "1rem",
-              color: "var(--muted-foreground)",
-              margin: 0,
-            }}
-          >
-            {t("maker_video_subtitle")}
-          </p>
-        </div>
-      </div>
+      <header className="chapter-header">
+        <span className="chapter-header-kicker">Chapter 3</span>
+        <h2 className="chapter-header-title">Maker Video</h2>
+        <div className="chapter-header-rule" />
+        <p className="chapter-header-sub">{t("maker_video_subtitle")}</p>
+      </header>
 
-      <div
+      <article
         ref={videoContainerRef}
+        className="project-chapter"
         style={{
           width: "100%",
-          maxWidth: "36rem",
+          maxWidth: "40rem",
           marginLeft: "auto",
           marginRight: "auto",
         }}
       >
-        <TerminalWindow title={t("maker_video_title")}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "1rem",
+            padding: "0.7rem 1rem",
+            borderBottom: "3px solid var(--border)",
+          }}
+        >
+          <span className="manga-panel-label">SCENE.01</span>
+          <span className="page-mark" style={{ opacity: 0.7 }}>
+            VIDEO
+          </span>
+        </div>
+
+        <div
+          style={{
+            padding: "1.25rem",
+            display: "flex",
+            flexDirection: "column",
+            gap: "1rem",
+          }}
+        >
           <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              gap: "0.5rem",
-              marginBottom: "1rem",
-              textAlign: "center",
-            }}
+            className="speech-bubble"
+            style={{ alignSelf: "center", maxWidth: "28rem", width: "100%" }}
           >
-            <h3
-              style={{
-                fontSize: "1.125rem",
-                fontWeight: 600,
-                color: "var(--foreground)",
-                margin: 0,
-              }}
+            <p
+              className="font-display"
+              style={{ fontSize: "1rem", margin: "0 0 0.35rem" }}
             >
               {t("maker_video_latest_update")}
-            </h3>
+            </p>
             <p
               style={{
-                fontSize: "0.875rem",
-                color: "var(--muted-foreground)",
-                margin: 0,
+                fontSize: "0.75rem",
+                fontWeight: 700,
+                letterSpacing: "0.06em",
+                textTransform: "uppercase",
+                margin: "0 0 0.5rem",
+                opacity: 0.65,
               }}
             >
               {t("maker_video_last_updated")}
             </p>
             <p
               style={{
-                fontSize: "0.875rem",
-                color: "var(--muted-foreground)",
+                fontSize: "0.85rem",
+                lineHeight: 1.5,
                 margin: 0,
-                marginTop: "0.5rem",
-                lineHeight: "1.5",
+                color: "var(--muted-foreground)",
               }}
             >
               {t("maker_video_description")}
             </p>
           </div>
+
           <div
             style={{
-              padding: "0.75rem",
+              position: "relative",
+              width: "100%",
+              paddingBottom: "56.25%",
+              border: "3px solid var(--border)",
+              boxShadow: "var(--ink-shadow-sm)",
+              background: "var(--muted)",
+              overflow: "hidden",
             }}
           >
-            <div
-              style={{
-                position: "relative",
-                width: "100%",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                paddingBottom: "56.25%",
-              }}
-            >
-              {shouldLoadVideo ? (
-                <iframe
+            {shouldLoadVideo ? (
+              <iframe
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  width: "100%",
+                  height: "100%",
+                  border: "none",
+                  filter: "grayscale(100%)",
+                }}
+                src="https://www.youtube.com/embed/1n_kSMQ8z-Q?loading=lazy"
+                title="Maker video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                loading="lazy"
+              />
+            ) : (
+              <button
+                type="button"
+                onClick={() => setShouldLoadVideo(true)}
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  width: "100%",
+                  height: "100%",
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: "0.75rem",
+                  cursor: "pointer",
+                  border: "none",
+                  padding: 0,
+                  background: "transparent",
+                }}
+              >
+                <span
+                  aria-hidden
                   style={{
                     position: "absolute",
-                    top: "50%",
-                    left: "50%",
-                    transform: "translate(-50%, -50%)",
-                    width: "100%",
-                    height: "100%",
-                    borderRadius: 0,
-                    transition: "all 0.3s ease-in-out",
+                    inset: 0,
+                    background:
+                      "center / cover no-repeat url(https://img.youtube.com/vi/1n_kSMQ8z-Q/hqdefault.jpg)",
+                    filter: "grayscale(100%)",
+                    zIndex: 0,
                   }}
-                  src="https://www.youtube.com/embed/1n_kSMQ8z-Q?loading=lazy"
-                  title="Maker video"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                  loading="lazy"
                 />
-              ) : (
-                <div
+                <span
+                  className="sfx-label"
                   style={{
-                    position: "absolute",
-                    top: "50%",
-                    left: "50%",
-                    transform: "translate(-50%, -50%)",
-                    width: "100%",
-                    height: "100%",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    cursor: "pointer",
-                    background: "var(--muted)",
+                    position: "relative",
+                    zIndex: 1,
+                    border: "3px solid var(--border)",
+                    padding: "0.5rem 0.85rem",
+                    background: "var(--background)",
+                    boxShadow: "var(--ink-shadow-sm)",
                   }}
-                  onClick={() => setShouldLoadVideo(true)}
                 >
-                  <div style={{ textAlign: "center" }}>
-                    <svg
-                      style={{
-                        width: "4rem",
-                        height: "4rem",
-                        marginLeft: "auto",
-                        marginRight: "auto",
-                        marginBottom: "0.5rem",
-                        color: "var(--foreground)",
-                        opacity: 0.7,
-                      }}
-                      fill="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
-                    <p
-                      style={{
-                        fontSize: "0.875rem",
-                        color: "var(--muted-foreground)",
-                      }}
-                    >
-                      {t("maker_video_click_to_load")}
-                    </p>
-                  </div>
-                </div>
-              )}
-            </div>
+                  PLAY !!
+                </span>
+                <span
+                  style={{
+                    position: "relative",
+                    zIndex: 1,
+                    fontSize: "0.8rem",
+                    fontWeight: 700,
+                    textTransform: "uppercase",
+                    letterSpacing: "0.06em",
+                    background: "var(--background)",
+                    padding: "0.25rem 0.5rem",
+                    border: "2px solid var(--border)",
+                  }}
+                >
+                  {t("maker_video_click_to_load")}
+                </span>
+              </button>
+            )}
           </div>
-        </TerminalWindow>
-      </div>
+        </div>
+      </article>
     </div>
   );
 }
-

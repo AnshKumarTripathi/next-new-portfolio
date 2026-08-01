@@ -1,9 +1,19 @@
 import "./globals.css";
-import { Providers } from "@/lib/theme";
-import { RippleProvider } from "@/lib/rippleContext";
-import { LanguageProvider } from "@/lib/languageContext";
+import { Archivo_Black, Space_Grotesk } from "next/font/google";
 import Navigation from "@/components/Navigation";
-import SystemSidebar from "@/components/SystemSidebar";
+
+const archivoBlack = Archivo_Black({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-archivo-black",
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
 
 export const metadata = {
   title: "Ansh Kumar Tripathi - Software Engineer",
@@ -61,41 +71,36 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#DC143C",
+  themeColor: "#000000",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning data-theme="dark">
-      <body className="antialiased">
-        <Providers>
-          <LanguageProvider>
-            <RippleProvider>
-              <div
-                style={{
-                  display: "flex",
-                  minHeight: "100vh",
-                  flexDirection: "column",
-                  width: "100%",
-                  justifyContent: "center",
-                  alignItems: "center",
-                }}
-              >
-                <Navigation />
-                <SystemSidebar />
-                <main
-                  style={{
-                    flex: "1 1 0%",
-                    width: "100%",
-                    paddingTop: "3.5rem",
-                  }}
-                >
-                  {children}
-                </main>
-              </div>
-            </RippleProvider>
-          </LanguageProvider>
-        </Providers>
+    <html lang="en">
+      <body
+        className={`${archivoBlack.variable} ${spaceGrotesk.variable} antialiased`}
+      >
+        <div
+          style={{
+            display: "flex",
+            minHeight: "100vh",
+            flexDirection: "column",
+            width: "100%",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
+          <Navigation />
+          <main
+            style={{
+              flex: "1 1 0%",
+              width: "100%",
+              paddingTop: "3.5rem",
+            }}
+          >
+            {children}
+          </main>
+        </div>
       </body>
     </html>
   );

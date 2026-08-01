@@ -3,215 +3,181 @@
 import { memo } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Github, ExternalLink, Youtube } from "lucide-react";
 import { motion } from "framer-motion";
-import { useLanguage } from "@/lib/languageContext";
+import { t } from "@/lib/copy";
 
-function ProjectCard({ project, imageUrl }) {
-  const { name, description, technologies, github, demo, youtube } = project;
-  const { t } = useLanguage();
+function ProjectCard({ project, imageUrl, chapter = 1 }) {
+  const { name, description, stack = [], github, demo, youtube } = project;
+  const chapterLabel = `CH.${String(chapter).padStart(2, "0")}`;
 
   return (
-    <motion.div
+    <motion.article
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5 }}
-      style={{
-        backgroundColor: "var(--card)",
-        border: "1px solid var(--border)",
-        borderRadius: 0,
-        boxShadow: "0 4px 6px rgba(0, 0, 0, 0.3)",
-        overflow: "hidden",
-        height: "200px",
-        display: "flex",
-        flexDirection: "row",
-        transition: "all 0.3s",
-        fontFamily: "monospace",
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.boxShadow = "0 6px 8px rgba(0, 0, 0, 0.4)";
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.boxShadow = "0 4px 6px rgba(0, 0, 0, 0.3)";
-      }}
+      className="project-chapter"
     >
-      {/* Image Section */}
-      <div
-        style={{
-          position: "relative",
-          width: "300px",
-          minWidth: "300px",
-          height: "200px",
-          overflow: "hidden",
-        }}
-      >
-        <Image
-          src={imageUrl}
-          alt={`${name} project screenshot`}
-          fill
-          loading="lazy"
-          style={{
-            objectFit: "cover",
-          }}
-          sizes="300px"
-        />
-        <div
-          style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            background:
-              "linear-gradient(to right, rgba(0,0,0,0.1), rgba(0,0,0,0.3))",
-          }}
-        />
-      </div>
-
-      {/* Content Section */}
       <div
         style={{
           display: "flex",
-          flexDirection: "column",
-          gap: "0.75rem",
-          flex: 1,
-          padding: "1.5rem",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: "1rem",
+          padding: "0.7rem 1rem",
+          borderBottom: "3px solid var(--border)",
         }}
       >
-        <h3
-          style={{
-            fontSize: "1.25rem",
-            fontWeight: 600,
-            color: "var(--foreground)",
-            margin: 0,
-          }}
-        >
-          {name}
-        </h3>
-        <p
-          style={{
-            fontSize: "0.875rem",
-            color: "var(--muted-foreground)",
-            lineHeight: "1.625",
-            flex: 1,
-            margin: 0,
-          }}
-        >
-          {description}
-        </p>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
-          {technologies.split(", ").map((tech, index) => (
-            <span
-              key={index}
-              style={{
-                paddingLeft: "0.625rem",
-                paddingRight: "0.625rem",
-                paddingTop: "0.375rem",
-                paddingBottom: "0.375rem",
-                fontSize: "0.75rem",
-                fontWeight: 500,
-                borderRadius: 0,
-                backgroundColor: "var(--muted)",
-                color: "var(--muted-foreground)",
-                border: "1px solid var(--border)",
-              }}
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
+        <span className="manga-panel-label">{chapterLabel}</span>
+        <span className="page-mark" style={{ opacity: 0.7 }}>
+          PROJECT
+        </span>
       </div>
 
-      {/* Links Column */}
-      {(github || demo || youtube) && (
+      <div
+        className="project-chapter-grid"
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1.1fr 1fr",
+          gap: "1rem",
+          padding: "1rem",
+        }}
+      >
+        <div className="project-chapter-art" style={{ aspectRatio: "16 / 10" }}>
+          <Image
+            src={imageUrl}
+            alt={`${name} project screenshot`}
+            fill
+            loading="lazy"
+            style={{ objectFit: "cover", filter: "grayscale(100%)" }}
+            sizes="(max-width: 768px) 100vw, 420px"
+          />
+          <span
+            className="sfx-label"
+            style={{
+              position: "absolute",
+              top: "0.75rem",
+              left: "0.75rem",
+              background: "var(--background)",
+              border: "2px solid var(--border)",
+              padding: "0.15rem 0.4rem",
+              fontSize: "0.65rem",
+              zIndex: 1,
+            }}
+          >
+            ART
+          </span>
+        </div>
+
         <div
           style={{
-            width: "80px",
-            minWidth: "80px",
             display: "flex",
             flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: "1rem",
-            padding: "1rem",
+            gap: "0.85rem",
+            minWidth: 0,
           }}
         >
-          {github && (
-            <Link
-              href={github}
-              target="_blank"
-              rel="noreferrer"
+          <h3
+            className="font-display"
+            style={{
+              fontSize: "clamp(1.35rem, 3vw, 1.85rem)",
+              color: "var(--foreground)",
+              margin: 0,
+              lineHeight: 1.05,
+              transform: "rotate(-1deg)",
+              transformOrigin: "left center",
+            }}
+          >
+            {name}
+          </h3>
+
+          <div
+            style={{
+              width: "3rem",
+              height: "3px",
+              background: "var(--foreground)",
+            }}
+          />
+
+          <p
+            style={{
+              fontSize: "0.9rem",
+              color: "var(--muted-foreground)",
+              lineHeight: 1.55,
+              margin: 0,
+              flex: 1,
+            }}
+          >
+            {description}
+          </p>
+
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
+            {stack.map((tech, index) => (
+              <span
+                key={index}
+                className="tech-tag"
+                style={{
+                  padding: "0.25rem 0.5rem",
+                  fontSize: "0.65rem",
+                  fontWeight: 700,
+                  textTransform: "uppercase",
+                  letterSpacing: "0.04em",
+                  color: "var(--foreground)",
+                  border: "2px solid var(--border)",
+                  backgroundColor: "#fff",
+                  backgroundImage:
+                    "repeating-linear-gradient(-32deg, transparent 0, transparent 5px, rgba(0,0,0,0.07) 5px, rgba(0,0,0,0.07) 6px)",
+                }}
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+
+          {(github || demo || youtube) && (
+            <div
               style={{
                 display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                color: "var(--terminal-blue)",
-                transition: "color 0.2s",
-                textDecoration: "none",
+                flexWrap: "wrap",
+                gap: "0.5rem",
+                marginTop: "0.25rem",
               }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.color = "var(--accent)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.color = "var(--terminal-blue)";
-              }}
-              title={t("social_github")}
             >
-              <Github style={{ width: "1.25rem", height: "1.25rem" }} />
-            </Link>
-          )}
-          {demo && (
-            <Link
-              href={demo}
-              target="_blank"
-              rel="noreferrer"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                color: "var(--terminal-blue)",
-                transition: "color 0.2s",
-                textDecoration: "none",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.color = "var(--accent)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.color = "var(--terminal-blue)";
-              }}
-              title={t("demo")}
-            >
-              <ExternalLink style={{ width: "1.25rem", height: "1.25rem" }} />
-            </Link>
-          )}
-          {youtube && (
-            <Link
-              href={youtube}
-              target="_blank"
-              rel="noreferrer"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                color: "var(--terminal-blue)",
-                transition: "color 0.2s",
-                textDecoration: "none",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.color = "var(--accent)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.color = "var(--terminal-blue)";
-              }}
-              title={t("video")}
-            >
-              <Youtube style={{ width: "1.25rem", height: "1.25rem" }} />
-            </Link>
+              {github && (
+                <Link
+                  href={github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="ink-stamp"
+                >
+                  {t("social_github")}
+                </Link>
+              )}
+              {demo && (
+                <Link
+                  href={demo}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="ink-stamp"
+                >
+                  {t("demo")}
+                </Link>
+              )}
+              {youtube && (
+                <Link
+                  href={youtube}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="ink-stamp"
+                >
+                  {t("video")}
+                </Link>
+              )}
+            </div>
           )}
         </div>
-      )}
-    </motion.div>
+      </div>
+    </motion.article>
   );
 }
 

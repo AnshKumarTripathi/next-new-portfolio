@@ -1,121 +1,135 @@
 "use client";
 
 import { memo } from "react";
-import { Calendar, Building2 } from "lucide-react";
 import { motion } from "framer-motion";
 
-function ExperienceCard({ experience }) {
+function ExperienceCard({ experience, chapter = 1 }) {
   const { role, company, period, highlights } = experience;
+  const chapterLabel = `EP.${String(chapter).padStart(2, "0")}`;
 
   return (
-    <motion.div
+    <motion.article
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5 }}
-      style={{
-        display: "flex",
-        flexDirection: "row",
-        borderRadius: 0,
-        backgroundColor: "var(--card)",
-        border: "1px solid var(--border)",
-        boxShadow: "0 4px 6px rgba(0, 0, 0, 0.3)",
-        transition: "all 0.3s",
-        fontFamily: "monospace",
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.boxShadow = "0 6px 8px rgba(0, 0, 0, 0.4)";
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.boxShadow = "0 4px 6px rgba(0, 0, 0, 0.3)";
-      }}
+      className="project-chapter"
     >
       <div
         style={{
-          width: "4px",
-          minWidth: "4px",
-          backgroundColor: "var(--accent)",
-        }}
-      />
-
-      <div
-        style={{
           display: "flex",
-          flexDirection: "column",
-          flex: 1,
-          padding: "1.5rem",
+          alignItems: "center",
+          justifyContent: "space-between",
           gap: "1rem",
+          padding: "0.7rem 1rem",
+          borderBottom: "3px solid var(--border)",
         }}
       >
+        <span className="manga-panel-label">{chapterLabel}</span>
+        <span className="page-mark" style={{ opacity: 0.7 }}>
+          EXPERIENCE
+        </span>
+      </div>
+
+      <div
+        className="exp-card-grid"
+        style={{
+          display: "grid",
+          gridTemplateColumns: "auto 1fr",
+          gap: "1rem",
+          padding: "1.15rem 1.25rem",
+        }}
+      >
+        <div
+          className="exp-period-rail"
+          style={{
+            writingMode: "vertical-rl",
+            transform: "rotate(180deg)",
+            fontFamily: "var(--font-archivo-black), sans-serif",
+            fontSize: "0.7rem",
+            letterSpacing: "0.14em",
+            textTransform: "uppercase",
+            borderRight: "3px solid var(--border)",
+            paddingRight: "0.65rem",
+            color: "var(--muted-foreground)",
+            whiteSpace: "nowrap",
+          }}
+        >
+          {period}
+        </div>
+
         <div
           style={{
             display: "flex",
             flexDirection: "column",
-            gap: "0.5rem",
+            gap: "0.85rem",
+            minWidth: 0,
           }}
         >
           <h3
+            className="font-display"
             style={{
-              fontSize: "1.125rem",
-              fontWeight: 600,
+              fontSize: "clamp(1.15rem, 2.5vw, 1.45rem)",
               color: "var(--foreground)",
               margin: 0,
+              lineHeight: 1.15,
+              transform: "rotate(-0.5deg)",
+              transformOrigin: "left center",
             }}
           >
             {role}
           </h3>
-          <div
+
+          <p
             style={{
-              display: "flex",
-              flexWrap: "wrap",
-              alignItems: "center",
-              gap: "0.75rem",
-              fontSize: "0.875rem",
+              margin: 0,
+              fontSize: "0.8rem",
+              fontWeight: 700,
+              textTransform: "uppercase",
+              letterSpacing: "0.04em",
               color: "var(--muted-foreground)",
+              borderLeft: "3px solid var(--border)",
+              paddingLeft: "0.65rem",
             }}
           >
-            <span
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "0.375rem",
-              }}
-            >
-              <Building2 size={14} aria-hidden />
-              {company}
-            </span>
-            <span style={{ color: "var(--border)" }}>•</span>
-            <span
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "0.375rem",
-              }}
-            >
-              <Calendar size={14} aria-hidden />
-              {period}
-            </span>
-          </div>
-        </div>
+            {company}
+          </p>
 
-        <ul
-          style={{
-            margin: 0,
-            paddingLeft: "1.25rem",
-            display: "flex",
-            flexDirection: "column",
-            gap: "0.5rem",
-            fontSize: "0.875rem",
-            color: "var(--foreground)",
-            lineHeight: 1.6,
-          }}
-        >
-          {highlights.map((item, index) => (
-            <li key={index}>{item}</li>
-          ))}
-        </ul>
+          <ul
+            style={{
+              margin: 0,
+              padding: 0,
+              listStyle: "none",
+              display: "flex",
+              flexDirection: "column",
+              gap: "0.55rem",
+            }}
+          >
+            {highlights.map((item, index) => (
+              <li
+                key={index}
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "2rem 1fr",
+                  gap: "0.65rem",
+                  fontSize: "0.875rem",
+                  lineHeight: 1.55,
+                  color: "var(--foreground)",
+                }}
+              >
+                <span
+                  className="font-display"
+                  style={{ fontSize: "0.7rem", opacity: 0.55 }}
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-    </motion.div>
+    </motion.article>
   );
 }
 

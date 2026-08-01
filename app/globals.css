@@ -1,60 +1,19 @@
 @import "tailwindcss";
 
-:root,
-[data-theme="dark"] {
-  /* Terminal Theme - Near Black Background */
-  --background: #0a0a0a;        /* Near black (terminal bg) */
-  --foreground: #D4D4D4;        /* Light gray (terminal text) */
-  --muted: #1a1a1a;             /* Slightly lighter than background */
-  --muted-foreground: #858585;  /* Medium gray for secondary text */
-  --border: #2a2a2a;            /* Border gray */
-  --accent: #FFD700;            /* Gold/yellow accents */
-  --accent-foreground: #0a0a0a;
-  --card: #1a1a1a;              /* Card background */
-  --card-foreground: #D4D4D4;
-  
-  /* Terminal colors */
-  --terminal-green: #98C379;    /* Success/output color */
-  --terminal-yellow: #E5C07B;   /* Warning color */
-  --terminal-red: #E06C75;       /* Error color */
-  --terminal-blue: #61AFEF;      /* Info/link color */
-  --terminal-purple: #C678DD;    /* Accent color */
-  --terminal-orange: #D19A66;    /* Primary accent */
-  --terminal-gold: #FFD700;      /* Gold/yellow highlight */
-  
-  /* RGBA versions for glass morphism */
-  --background-rgba-20: rgba(10, 10, 10, 0.2);
-  --border-rgba-50: rgba(42, 42, 42, 0.5);
-  --border-rgba-30: rgba(42, 42, 42, 0.3);
-  --muted-rgba-50: rgba(26, 26, 26, 0.5);
-}
-
-[data-theme="solarized"] {
-  /* Solarized Dark Theme */
-  --background: #002b36;        /* Base03 - Darkest background */
-  --foreground: #839496;        /* Base0 - Primary text */
-  --muted: #073642;             /* Base02 - Muted background */
-  --muted-foreground: #586e75;  /* Base01 - Muted text */
-  --border: #073642;            /* Base02 - Borders */
-  --accent: #b58900;            /* Yellow - Accent color */
-  --accent-foreground: #002b36;
-  --card: #073642;              /* Base02 - Card background */
-  --card-foreground: #839496;
-  
-  /* Solarized Terminal colors */
-  --terminal-green: #859900;   /* Green */
-  --terminal-yellow: #b58900;   /* Yellow */
-  --terminal-red: #dc322f;      /* Red */
-  --terminal-blue: #268bd2;      /* Blue */
-  --terminal-purple: #6c71c4;   /* Violet */
-  --terminal-orange: #cb4b16;   /* Orange */
-  --terminal-gold: #b58900;     /* Yellow/Gold */
-  
-  /* RGBA versions for glass morphism */
-  --background-rgba-20: rgba(0, 43, 54, 0.2);
-  --border-rgba-50: rgba(7, 54, 66, 0.5);
-  --border-rgba-30: rgba(7, 54, 66, 0.3);
-  --muted-rgba-50: rgba(7, 54, 66, 0.5);
+:root {
+  --background: #ffffff;
+  --foreground: #000000;
+  --muted: #f0f0f0;
+  --muted-foreground: #333333;
+  --border: #000000;
+  --accent: #000000;
+  --accent-foreground: #ffffff;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --ink-shadow: 4px 4px 0 #000000;
+  --ink-shadow-sm: 2px 2px 0 #000000;
+  --ink-border: 3px solid #000000;
+  --panel-fill: rgba(255, 255, 255, 0.68);
 }
 
 @theme {
@@ -67,8 +26,8 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
-  --font-mono: 'Fira Code', 'Consolas', 'Monaco', 'Courier New', monospace;
-  --font-sans: 'Fira Code', 'Consolas', 'Monaco', 'Courier New', monospace;
+  --font-display: var(--font-archivo-black), "Arial Black", sans-serif;
+  --font-sans: var(--font-space-grotesk), "Helvetica Neue", sans-serif;
 }
 
 * {
@@ -82,124 +41,288 @@ html {
 }
 
 body {
-  background: var(--background);
+  background: #ffffff;
   color: var(--foreground);
-  font-family: 'Fira Code', 'Consolas', 'Monaco', 'Courier New', monospace;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  font-family: var(--font-space-grotesk), "Helvetica Neue", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Monospace font styling for code/terminal elements */
-code, pre, .terminal, .code-block {
-  font-family: 'Fira Code', 'Consolas', 'Monaco', 'Courier New', monospace;
-  font-variant-ligatures: normal;
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-archivo-black), "Arial Black", sans-serif;
+  letter-spacing: -0.02em;
 }
 
-/* Terminal-style bullet points */
-ul.terminal-list,
-.terminal-list li::before {
-  list-style: none;
+/* Soften page chrome so bg art can show around panels */
+.manga-panel,
+.ink-card,
+.project-chapter,
+.speech-bubble {
+  background: var(--panel-fill);
+  backdrop-filter: blur(2px);
 }
 
-.terminal-list li::before {
-  content: "◆ ";
-  color: var(--terminal-gold);
-  font-weight: normal;
-  margin-right: 0.5rem;
-}
-
-/* Terminal window styling */
-.terminal-window {
-  background: var(--card);
-  border: 1px solid var(--border);
+.manga-panel {
+  border: var(--ink-border);
   border-radius: 0;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--ink-shadow);
+  outline: 1px solid var(--border);
+  outline-offset: -6px;
 }
 
-/* macOS window controls */
-.window-controls {
+.manga-panel-header {
   display: flex;
-  gap: 0.5rem;
-  padding: 0.75rem 1rem;
-  border-bottom: 1px solid var(--border);
-  background: var(--muted);
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 1rem;
+  border-bottom: 3px solid var(--border);
+  background: rgba(255, 255, 255, 0.45);
 }
 
-.window-control {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
+.manga-panel-label {
+  font-family: var(--font-archivo-black), "Arial Black", sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.window-control-close {
-  background: #ff5f56;
+.manga-panel-title {
+  font-family: var(--font-space-grotesk), "Helvetica Neue", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
-.window-control-minimize {
-  background: #ffbd2e;
+.manga-panel-body {
+  padding: 1.5rem;
+  min-height: 200px;
 }
 
-.window-control-maximize {
-  background: #27c93f;
+/* Ink card */
+.ink-card {
+  background: var(--panel-fill);
+  border: var(--ink-border);
+  border-radius: 0;
+  box-shadow: var(--ink-shadow);
 }
 
-/* Command prompt styling */
-.command-prompt {
-  color: var(--terminal-green);
-  font-weight: 500;
+.ink-card-sm {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 0;
+  box-shadow: var(--ink-shadow-sm);
 }
 
-.command-prompt::before {
-  content: "$ ";
-  color: var(--terminal-gold);
-}
-
-/* Terminal link styling */
-.terminal-link {
-  color: var(--terminal-blue);
+.ink-link {
+  color: var(--foreground);
   text-decoration: none;
+  font-weight: 600;
+  border-bottom: 2px solid var(--foreground);
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.terminal-link:hover {
-  text-decoration: underline;
-  color: var(--accent);
+.ink-link:hover {
+  background: var(--foreground);
+  color: var(--background);
 }
 
-/* Typewriter animation */
-@keyframes typewriter {
-  from {
-    width: 0;
-  }
-  to {
-    width: 100%;
-  }
+/* Stamp / chapter CTA buttons */
+.ink-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.85rem;
+  border: 3px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: var(--ink-shadow-sm);
+  font-family: var(--font-archivo-black), "Arial Black", sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.12s ease, background-color 0.12s ease, color 0.12s ease;
 }
 
-.typewriter {
+.ink-stamp:hover {
+  background: var(--foreground);
+  color: var(--background);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 #000;
+}
+
+/* Speech bubble */
+.speech-bubble {
+  position: relative;
+  background: var(--panel-fill);
+  border: 3px solid var(--border);
+  box-shadow: var(--ink-shadow-sm);
+  padding: 1rem 1.15rem;
+}
+
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  left: 1.25rem;
+  bottom: -14px;
+  width: 18px;
+  height: 18px;
+  background: var(--panel-fill);
+  border-right: 3px solid var(--border);
+  border-bottom: 3px solid var(--border);
+  transform: rotate(45deg);
+}
+
+/* Chapter header */
+.chapter-header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.5rem;
+}
+
+.chapter-header-kicker {
+  font-family: var(--font-archivo-black), "Arial Black", sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 2px solid var(--border);
+  padding: 0.25rem 0.65rem;
+  background: var(--background);
+}
+
+.chapter-header-title {
+  font-family: var(--font-archivo-black), "Arial Black", sans-serif;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1;
+  text-align: center;
+}
+
+.chapter-header-rule {
+  width: min(100%, 18rem);
+  height: 4px;
+  background: var(--foreground);
+}
+
+.chapter-header-sub {
+  font-size: 0.95rem;
+  color: var(--muted-foreground);
+  text-align: center;
+}
+
+/* Page corner marks */
+.page-mark {
+  font-family: var(--font-archivo-black), "Arial Black", sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Tech tag slant texture */
+.tech-tag {
+  background-color: #fff;
+  background-image: repeating-linear-gradient(
+    -32deg,
+    transparent 0,
+    transparent 5px,
+    rgba(0, 0, 0, 0.07) 5px,
+    rgba(0, 0, 0, 0.07) 6px
+  );
+}
+
+/* Light slanted line texture */
+.halftone-fill {
+  background-color: var(--background);
+  background-image: repeating-linear-gradient(
+    -32deg,
+    transparent 0,
+    transparent 5px,
+    rgba(0, 0, 0, 0.06) 5px,
+    rgba(0, 0, 0, 0.06) 6px
+  );
+}
+
+/* Hero atmosphere */
+.manga-hero-bg {
+  position: relative;
+  isolation: isolate;
+}
+
+.manga-hero-bg::before {
+  content: "";
+  position: absolute;
+  inset: -2rem;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: radial-gradient(circle, #000 1px, transparent 1.2px);
+  background-size: 8px 8px;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
+}
+
+.manga-hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: -1rem;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.08;
+  background: repeating-linear-gradient(
+    -28deg,
+    transparent,
+    transparent 10px,
+    #000 10px,
+    #000 11px
+  );
+}
+
+/* Project chapter panel */
+.project-chapter {
+  background: var(--panel-fill);
+  backdrop-filter: blur(2px);
+  border: var(--ink-border);
+  box-shadow: var(--ink-shadow);
+  outline: 1px solid var(--border);
+  outline-offset: -6px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.contact-section .project-chapter {
+  background: rgba(255, 255, 255, 0.62);
+}
+
+.project-chapter:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #000;
+}
+
+.project-chapter-art {
+  position: relative;
   overflow: hidden;
-  white-space: nowrap;
-  border-right: 2px solid var(--terminal-gold);
-  animation: typewriter 3s steps(40) 1s forwards, blink 0.75s step-end infinite;
+  border: 3px solid var(--border);
+  background: var(--muted);
+  min-height: 220px;
 }
 
-@keyframes blink {
-  from, to {
-    border-color: transparent;
-  }
-  50% {
-    border-color: var(--terminal-gold);
-  }
+.project-chapter-art img {
+  filter: grayscale(100%);
 }
 
-/* Cursor blink animation */
-@keyframes cursor-blink {
-  0%, 50% {
-    opacity: 1;
-  }
-  51%, 100% {
-    opacity: 0;
-  }
+.sfx-label {
+  font-family: var(--font-archivo-black), "Arial Black", sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transform: rotate(-6deg);
+  display: inline-block;
 }
 
 /* Custom scrollbar */
@@ -209,45 +332,61 @@ ul.terminal-list,
 
 ::-webkit-scrollbar-track {
   background: var(--muted);
+  border-left: 2px solid var(--border);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--muted-foreground);
-  border-radius: 5px;
-}
-
-::-webkit-scrollbar-thumb:hover {
   background: var(--foreground);
 }
 
-/* Sun rays rotation animation */
-@keyframes rotate {
-  from {
-    transform: translate(-50%, -50%) rotate(0deg);
+::-webkit-scrollbar-thumb:hover {
+  background: #444;
+}
+
+@media (max-width: 767px) {
+  .hero-splash {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: auto !important;
   }
-  to {
-    transform: translate(-50%, -50%) rotate(360deg);
+
+  .project-chapter-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .exp-card-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .exp-period-rail {
+    writing-mode: horizontal-tb !important;
+    transform: none !important;
+    border-right: none !important;
+    border-bottom: 3px solid var(--border);
+    padding-right: 0 !important;
+    padding-bottom: 0.5rem;
+    justify-self: start;
   }
 }
 
-/* Moonlight pulse animation */
-@keyframes pulseMoonlight {
-  0%, 100% {
-    opacity: 0.3;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  50% {
-    opacity: 0.5;
-    transform: translate(-50%, -50%) scale(1.1);
-  }
+/* Blog section art — mirrored horizontally, kept on the left */
+.blog-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(100%, 720px);
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("/bg-image/5.jpg");
+  background-size: 100% auto;
+  background-position: left top;
+  background-repeat: no-repeat;
+  transform: scaleX(-1);
+  transform-origin: center center;
 }
 
-/* Disable all transitions during theme ripple animation */
-.no-transitions,
-.no-transitions *,
-.no-transitions *::before,
-.no-transitions *::after {
-  transition: none !important;
-  animation-duration: 0s !important;
-  animation-delay: 0s !important;
+.blog-section > * {
+  position: relative;
+  z-index: 1;
 }
