@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { t } from "@/lib/copy";
+import ButtonEmailCopy from "@/components/ButtonEmailCopy";
+import { heroInterests, t } from "@/lib/copy";
 
 const socials = [
-  { label: "EMAIL", href: "mailto:anshtrips07@gmail.com" },
   { label: "GITHUB", href: "https://github.com/AnshKumarTripathi" },
   {
     label: "LINKEDIN",
@@ -13,11 +13,12 @@ const socials = [
 
 export default function Hero() {
   const allLinks = [
+    { label: "EMAIL", isEmail: true },
     ...socials,
     {
       label: "RESUME",
-      href: "/resume.pdf",
-      isDownload: true,
+      href: "/ansh-kumar-tripathi-resume.pdf",
+      isResume: true,
     },
   ];
 
@@ -192,6 +193,37 @@ export default function Hero() {
             >
               {t("hero_desc")}
             </p>
+            <p
+              style={{
+                fontSize: "0.7rem",
+                fontWeight: 700,
+                letterSpacing: "0.1em",
+                textTransform: "uppercase",
+                borderBottom: "2px solid var(--border)",
+                paddingBottom: "0.4rem",
+              }}
+            >
+              {t("hero_interest")}
+            </p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
+              {heroInterests.map((interest) => (
+                <span
+                  key={interest}
+                  className="tech-tag"
+                  style={{
+                    padding: "0.25rem 0.5rem",
+                    fontSize: "0.65rem",
+                    fontWeight: 700,
+                    textTransform: "uppercase",
+                    letterSpacing: "0.04em",
+                    color: "var(--foreground)",
+                    border: "2px solid var(--border)",
+                  }}
+                >
+                  {interest}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -212,12 +244,15 @@ export default function Hero() {
           >
             CONTINUE →
           </span>
-          {allLinks.map(({ label, href, isDownload }) =>
-            isDownload ? (
+          {allLinks.map(({ label, href, isEmail, isResume }) =>
+            isEmail ? (
+              <ButtonEmailCopy key={label} />
+            ) : isResume ? (
               <a
                 key={label}
                 href={href}
-                download="Ansh Kumar Tripathi - Resume.pdf"
+                target="_blank"
+                rel="noreferrer"
                 className="ink-stamp"
               >
                 {t("resume")}
@@ -226,8 +261,8 @@ export default function Hero() {
               <Link
                 key={label}
                 href={href}
-                target={href.startsWith("mailto:") ? undefined : "_blank"}
-                rel={href.startsWith("mailto:") ? undefined : "noreferrer"}
+                target="_blank"
+                rel="noreferrer"
                 className="ink-stamp"
               >
                 {t(`social_${label.toLowerCase()}`)}

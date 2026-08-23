@@ -4,6 +4,12 @@ import { t } from "@/lib/copy";
 export default function ExperienceSection() {
   const experiences = [
     {
+      role: t("exp_nfsu_role"),
+      company: t("exp_nfsu_company"),
+      period: t("exp_nfsu_period"),
+      highlights: [t("exp_nfsu_highlight_1")],
+    },
+    {
       role: t("exp_sac_role"),
       company: t("exp_sac_company"),
       period: t("exp_sac_period"),

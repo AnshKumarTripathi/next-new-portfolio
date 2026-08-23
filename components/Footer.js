@@ -3,6 +3,7 @@
 import { memo } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import ButtonEmailCopy from "@/components/ButtonEmailCopy";
 
 const contactLinks = [
   {
@@ -12,10 +13,6 @@ const contactLinks = [
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/ansh-kumar-tripathi-64841a2b5/",
-  },
-  {
-    label: "Email",
-    href: "mailto:anshtrips07@gmail.com",
   },
 ];
 
@@ -105,13 +102,14 @@ function Footer() {
               <Link
                 key={label}
                 href={href}
-                target={href.startsWith("mailto:") ? undefined : "_blank"}
-                rel={href.startsWith("mailto:") ? undefined : "noreferrer"}
+                target="_blank"
+                rel="noreferrer"
                 className="ink-stamp"
               >
                 {label}
               </Link>
             ))}
+            <ButtonEmailCopy label="Email" />
             <Link
               href="https://certificates.anshkumartripathi.space"
               target="_blank"
@@ -120,80 +118,6 @@ function Footer() {
             >
               Certificates
             </Link>
-          </div>
-
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              justifyContent: "center",
-              gap: "0.5rem",
-              fontSize: "0.75rem",
-              fontWeight: 700,
-              textTransform: "uppercase",
-              letterSpacing: "0.05em",
-              color: "var(--muted-foreground)",
-            }}
-          >
-            <span className="relative group inline-block cursor-default">
-              <span style={{ borderBottom: "2px dashed var(--border)" }}>
-                AI portfolio
-              </span>
-              <span
-                className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-10"
-                style={{
-                  backgroundColor: "var(--background)",
-                  border: "2px solid var(--border)",
-                  boxShadow: "2px 2px 0 #000",
-                  color: "var(--foreground)",
-                  padding: "0.25rem 0.5rem",
-                  textTransform: "none",
-                  letterSpacing: 0,
-                }}
-              >
-                coming soon
-              </span>
-            </span>
-            <span>·</span>
-            <span className="relative group inline-block cursor-default">
-              <span style={{ borderBottom: "2px dashed var(--border)" }}>
-                Game portfolio
-              </span>
-              <span
-                className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-10"
-                style={{
-                  backgroundColor: "var(--background)",
-                  border: "2px solid var(--border)",
-                  boxShadow: "2px 2px 0 #000",
-                  color: "var(--foreground)",
-                  padding: "0.25rem 0.5rem",
-                  textTransform: "none",
-                  letterSpacing: 0,
-                }}
-              >
-                coming soon
-              </span>
-            </span>
-            <span>·</span>
-            <span className="relative group inline-block cursor-default">
-              <span style={{ borderBottom: "2px dashed var(--border)" }}>
-                Cyber portfolio
-              </span>
-              <span
-                className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-10"
-                style={{
-                  backgroundColor: "var(--background)",
-                  border: "2px solid var(--border)",
-                  boxShadow: "2px 2px 0 #000",
-                  color: "var(--foreground)",
-                  padding: "0.25rem 0.5rem",
-                  textTransform: "none",
-                  letterSpacing: 0,
-                }}
-              >
-                coming soon
-              </span>
-            </span>
           </div>
         </div>
 

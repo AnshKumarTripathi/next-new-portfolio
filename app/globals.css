@@ -147,7 +147,26 @@ h3,
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
+  cursor: pointer;
+  appearance: none;
   transition: transform 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+}
+
+.copy-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 80;
+  margin: 0;
+  padding: 0.55rem 0.95rem;
+  border: 3px solid var(--border);
+  background: var(--background);
+  box-shadow: var(--ink-shadow);
+  font-family: var(--font-archivo-black), "Arial Black", sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
 }
 
 .ink-stamp:hover {
