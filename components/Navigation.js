@@ -33,63 +33,42 @@ export default function Navigation() {
       { id: "blog", navId: "blog" },
     ];
 
-    const sectionRatios = new Map();
+    let ticking = false;
 
-    const observerOptions = {
-      root: null,
-      rootMargin: "-25% 0px -55% 0px",
-      threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1],
-    };
+    function updateActiveSection() {
+      const marker = 128;
+      let current = "about";
 
-    const observerCallback = (entries) => {
-      entries.forEach((entry) => {
-        sectionRatios.set(entry.target.id, entry.intersectionRatio);
-      });
-
-      let maxRatio = 0;
-      let activeNavId = "about";
-
-      sections.forEach(({ id, navId }) => {
-        const ratio = sectionRatios.get(id) || 0;
-        if (ratio > maxRatio) {
-          maxRatio = ratio;
-          activeNavId = navId;
-        }
-      });
-
-      setActiveSection(activeNavId);
-    };
-
-    const observer = new IntersectionObserver(
-      observerCallback,
-      observerOptions
-    );
-
-    sections.forEach(({ id }) => {
-      const element = document.getElementById(id);
-      if (element) observer.observe(element);
-    });
-
-    const checkInitialSection = () => {
-      const scrollPosition = window.scrollY + 150;
-
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const { id, navId } = sections[i];
+      for (const { id, navId } of sections) {
         const element = document.getElementById(id);
-        if (element && scrollPosition >= element.offsetTop) {
-          setActiveSection(navId);
-          break;
-        }
+        if (!element) continue;
+        if (element.getBoundingClientRect().top <= marker) current = navId;
       }
 
-      if (window.scrollY < 50) setActiveSection("about");
-    };
+      setActiveSection((prev) => (prev === current ? prev : current));
+    }
 
-    const timeoutId = setTimeout(checkInitialSection, 200);
+    function onScrollOrResize() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        updateActiveSection();
+        ticking = false;
+      });
+    }
+
+    updateActiveSection();
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize);
+
+    const retryIds = [200, 800, 2000].map((ms) =>
+      setTimeout(updateActiveSection, ms)
+    );
 
     return () => {
-      observer.disconnect();
-      clearTimeout(timeoutId);
+      window.removeEventListener("scroll", onScrollOrResize);
+      window.removeEventListener("resize", onScrollOrResize);
+      retryIds.forEach(clearTimeout);
     };
   }, [pathname]);
 

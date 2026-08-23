@@ -19,7 +19,7 @@ export default function ProjectsSection({ projects }) {
         backgroundColor: "#ffffff",
         backgroundImage: 'url("/bg-image/6.jpg")',
         backgroundSize: "min(100%, 480px) auto",
-        backgroundPosition: "right center",
+        backgroundPosition: "left center",
         backgroundRepeat: "no-repeat",
       }}
     >

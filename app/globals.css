@@ -387,22 +387,20 @@ h3,
   }
 }
 
-/* Blog section art — mirrored horizontally, kept on the left */
+/* Blog section art — right side */
 .blog-section::before {
   content: "";
   position: absolute;
   top: 0;
-  left: 0;
+  right: 0;
   width: min(100%, 720px);
   height: 100%;
   z-index: 0;
   pointer-events: none;
   background-image: url("/bg-image/5.jpg");
   background-size: 100% auto;
-  background-position: left top;
+  background-position: right top;
   background-repeat: no-repeat;
-  transform: scaleX(-1);
-  transform-origin: center center;
 }
 
 .blog-section > * {
