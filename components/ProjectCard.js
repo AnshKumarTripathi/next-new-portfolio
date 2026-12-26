@@ -4,6 +4,7 @@ import { memo } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import Explain from "@/components/Explain";
 import { t } from "@/lib/copy";
 
 function ProjectCard({ project, imageUrl, chapter = 1 }) {
@@ -108,7 +109,7 @@ function ProjectCard({ project, imageUrl, chapter = 1 }) {
               flex: 1,
             }}
           >
-            {description}
+            <Explain text={description} />
           </p>
 
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
@@ -129,7 +130,7 @@ function ProjectCard({ project, imageUrl, chapter = 1 }) {
                     "repeating-linear-gradient(-32deg, transparent 0, transparent 5px, rgba(0,0,0,0.07) 5px, rgba(0,0,0,0.07) 6px)",
                 }}
               >
-                {tech}
+                <Explain text={tech} />
               </span>
             ))}
           </div>

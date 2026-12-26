@@ -7,18 +7,18 @@ function formatPosts(posts) {
 
     // If no direct link but we have a slug, construct the URL with /blog/ prefix
     if (!link && post.slug) {
-      link = `https://blog.anshkumartripathi.space/blog/${post.slug}`;
+      link = `https://personal-blog-next-sandy.vercel.app/blog/${post.slug}`;
     } else if (!link) {
-      link = `https://blog.anshkumartripathi.space/blog`;
+      link = `https://personal-blog-next-sandy.vercel.app/blog`;
     } else if (link && post.slug && !link.includes("/blog/")) {
       // If link exists but doesn't have /blog/, ensure it's added
       if (
-        link.startsWith("https://blog.anshkumartripathi.space/") &&
-        !link.startsWith("https://blog.anshkumartripathi.space/blog/")
+        link.startsWith("https://personal-blog-next-sandy.vercel.app/") &&
+        !link.startsWith("https://personal-blog-next-sandy.vercel.app/blog/")
       ) {
         link = link.replace(
-          "https://blog.anshkumartripathi.space/",
-          "https://blog.anshkumartripathi.space/blog/"
+          "https://personal-blog-next-sandy.vercel.app/",
+          "https://personal-blog-next-sandy.vercel.app/blog/"
         );
       }
     }
@@ -55,10 +55,10 @@ export async function GET() {
   try {
     // Try common API endpoints in parallel
     const apiEndpoints = [
-      "https://blog.anshkumartripathi.space/api/posts/popular",
-      "https://blog.anshkumartripathi.space/api/popular",
-      "https://blog.anshkumartripathi.space/api/blog/popular",
-      "https://blog.anshkumartripathi.space/api/posts?popular=true",
+      "https://personal-blog-next-sandy.vercel.app/api/posts/popular",
+      "https://personal-blog-next-sandy.vercel.app/api/popular",
+      "https://personal-blog-next-sandy.vercel.app/api/blog/popular",
+      "https://personal-blog-next-sandy.vercel.app/api/posts?popular=true",
     ];
 
     // Try endpoints in parallel with timeout

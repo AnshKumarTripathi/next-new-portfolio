@@ -1,10 +1,12 @@
 "use client";
 
 import { memo } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
+import Explain from "@/components/Explain";
 
-function ExperienceCard({ experience, chapter = 1 }) {
-  const { role, company, period, highlights } = experience;
+function ExperienceCard({ experience, chapter = 1, label = "EXPERIENCE" }) {
+  const { role, company, period, highlights, link } = experience;
   const chapterLabel = `EP.${String(chapter).padStart(2, "0")}`;
 
   return (
@@ -27,7 +29,7 @@ function ExperienceCard({ experience, chapter = 1 }) {
       >
         <span className="manga-panel-label">{chapterLabel}</span>
         <span className="page-mark" style={{ opacity: 0.7 }}>
-          EXPERIENCE
+          {label}
         </span>
       </div>
 
@@ -77,7 +79,7 @@ function ExperienceCard({ experience, chapter = 1 }) {
               transformOrigin: "left center",
             }}
           >
-            {role}
+            <Explain text={role} />
           </h3>
 
           <p
@@ -92,7 +94,7 @@ function ExperienceCard({ experience, chapter = 1 }) {
               paddingLeft: "0.65rem",
             }}
           >
-            {company}
+            <Explain text={company} />
           </p>
 
           <ul
@@ -123,10 +125,24 @@ function ExperienceCard({ experience, chapter = 1 }) {
                 >
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span>{item}</span>
+                <span>
+                  <Explain text={item} />
+                </span>
               </li>
             ))}
           </ul>
+
+          {link && (
+            <Link
+              href={link.href}
+              target="_blank"
+              rel="noreferrer"
+              className="ink-stamp"
+              style={{ alignSelf: "flex-start" }}
+            >
+              {link.label}
+            </Link>
+          )}
         </div>
       </div>
     </motion.article>

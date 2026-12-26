@@ -11,6 +11,7 @@ export default function Navigation() {
   const navItems = [
     { id: "about", name: t("about"), href: "/" },
     { id: "experience", name: t("experience"), href: "#experience" },
+    { id: "research", name: t("research"), href: "#research" },
     { id: "projects", name: t("projects"), href: "#projects" },
     { id: "blog", name: t("blog"), href: "#blog" },
   ];
@@ -29,6 +30,7 @@ export default function Navigation() {
     const sections = [
       { id: "hero", navId: "about" },
       { id: "experience", navId: "experience" },
+      { id: "research", navId: "research" },
       { id: "projects", navId: "projects" },
       { id: "blog", navId: "blog" },
     ];

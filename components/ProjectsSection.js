@@ -44,7 +44,7 @@ export default function ProjectsSection({ projects }) {
             {t("projects_subtitle")}
             {" · "}
             <Link
-              href="https://project.anshkumartripathi.space"
+              href="https://project-display-murex.vercel.app"
               target="_blank"
               rel="noreferrer"
               className="ink-stamp"

@@ -36,7 +36,7 @@ export const metadata = {
     title: "Ansh Kumar Tripathi - Software Engineer",
     description:
       "Software Engineer Portfolio - Building modern web applications with React, Next.js, and JavaScript. Specializing in Cybersecurity, AI/ML, and Game Development.",
-    url: "https://anshkumartripathi.space",
+    url: "https://next-new-portfolio-anshkumartripathis-projects.vercel.app",
     siteName: "Ansh Kumar Tripathi Portfolio",
     locale: "en_US",
     type: "website",

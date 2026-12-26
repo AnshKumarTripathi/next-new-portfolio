@@ -3,6 +3,7 @@
 import { memo, useMemo } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import Explain from "@/components/Explain";
 
 function formatBlogDate(dateString) {
   if (!dateString || dateString === "Coming Soon") {
@@ -121,7 +122,7 @@ function BlogCard({ blog, chapter = 1 }) {
             margin: 0,
           }}
         >
-          {excerpt}
+          <Explain text={excerpt} />
         </p>
 
         {link && (

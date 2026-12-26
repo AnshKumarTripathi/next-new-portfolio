@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import ButtonEmailCopy from "@/components/ButtonEmailCopy";
+import Explain from "@/components/Explain";
 import { heroInterests, t } from "@/lib/copy";
 
 const socials = [
@@ -191,7 +192,7 @@ export default function Hero() {
                 margin: 0,
               }}
             >
-              {t("hero_desc")}
+              <Explain text={t("hero_desc")} />
             </p>
             <p
               style={{
@@ -220,7 +221,7 @@ export default function Hero() {
                     border: "2px solid var(--border)",
                   }}
                 >
-                  {interest}
+                  <Explain text={interest} />
                 </span>
               ))}
             </div>

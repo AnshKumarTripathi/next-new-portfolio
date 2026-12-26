@@ -42,7 +42,7 @@ export default function BlogSectionClient({ featuredBlogs }) {
             {t("blog_subtitle")}
             {" · "}
             <Link
-              href="https://blog.anshkumartripathi.space/"
+              href="https://personal-blog-next-sandy.vercel.app/"
               target="_blank"
               rel="noreferrer"
               className="ink-stamp"

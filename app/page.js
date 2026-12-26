@@ -3,6 +3,7 @@ import dynamic from "next/dynamic";
 import Hero from "@/components/Hero";
 import MakerVideo from "@/components/MakerVideo";
 import ExperienceSection from "@/components/ExperienceSection";
+import ResearchSection from "@/components/ResearchSection";
 import ProjectsSection from "@/components/ProjectsSection";
 import BlogSectionClient from "@/components/BlogSectionClient";
 import { fetchPopularBlogs } from "@/lib/blog";
@@ -67,6 +68,9 @@ export default async function Home() {
 
       {/* Experience Section */}
       <ExperienceSection />
+
+      {/* Research Section */}
+      <ResearchSection />
 
       {/* Featured Projects Section */}
       <Suspense fallback={<SectionFallback id="projects" />}>
